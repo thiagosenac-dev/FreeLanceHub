@@ -205,6 +205,7 @@ public class UsuarioService implements UsuarioServicePort {
     // MUDANÇA (novo): cadastro público, cria um usuário freelancer
     public UsuarioResponse registrarFreelancer(UsuarioRequest request) {
 
+        Usuario.validarSenha(request.senha());
         Usuario.validarEmailDisponivel(usuarioRepository.existsByEmail(request.email()));
         CPF.validarDisponivel(cpfJaCadastrado(request.cpf()));
 
