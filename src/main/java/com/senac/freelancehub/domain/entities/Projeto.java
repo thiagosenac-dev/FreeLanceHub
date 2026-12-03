@@ -30,7 +30,7 @@ public class Projeto {
     @JoinColumn(name = "cliente_id", referencedColumnName = "id")
     public Cliente cliente;
 
-    // REGRA: todo projeto novo nasce ABERTO e ligado ao cliente que criou
+    // REGRAtodo projeto novo nasce ABERTO e ligado ao cliente que criou
     public void abrir(Cliente cliente) {
         this.status = EnumStatusProjeto.ABERTO;
         this.cliente = cliente;

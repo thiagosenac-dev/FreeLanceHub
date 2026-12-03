@@ -17,7 +17,7 @@ export default function SistemaLayout({ children }: { children: React.ReactNode 
     // para trocar de página
     const router = useRouter();
 
-    // só desenha o sistema depois de montar no navegador (o login fica só na memória do Redux)
+    // só desenha o sistema depois de montar no navegador (o login fica só na memória do Redux)P
     const [montado, setMontado] = useState(false);
 
     // marca que a página já montou no navegador
@@ -25,7 +25,7 @@ export default function SistemaLayout({ children }: { children: React.ReactNode 
         setMontado(true);
     }, []);
 
-    // sem usuário no Redux, volta para o login
+    // sem nada no Redux, volta para o login
     useEffect(() => {
         if (montado && usuario == null) {
             router.push("/login");
